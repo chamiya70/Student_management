@@ -1,3 +1,3 @@
-<img src="{{asset('assests/img/images.webp')}}" alt="">
+<img src="{{asset('assets/img/images.webp')}}">
 </body>
 </html>
