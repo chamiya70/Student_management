@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admincontroller;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -12,7 +13,13 @@ use Illuminate\Support\Facades\Route;
 | be assigned to the "web" middleware group. Make something great!
 |
 */
+Route::get('/', [Admincontroller::class, 'dashboard'])->name('admin.dashboard');
+Route::get('about',[Admincontroller::class,'about'])->name('admin.about');
+use App\Http\Controllers\StudentController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/student_form', [StudentController::class, 'Student'])
+    ->name('student.form');
+
+Route::post('/students/store', [StudentController::class, 'store'])
+    ->name('students.store');
+
